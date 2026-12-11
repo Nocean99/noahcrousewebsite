@@ -23,14 +23,14 @@ interface CaseStudy {
   creativeProcess?: string;
   technicalDecisions?: string;
   aiIntegration?: string;
-  howItWorks: string;
+  howItWorks?: string;
   whatILearned: string;
   techStack: string[];
   links: { label: string; href: string }[];
   benchmark?: {
     modality: string;
     strategy: string;
-    images: string;
+    evaluation: string;
     precision: string;
     recall: string;
     f1: string;
@@ -44,40 +44,52 @@ const caseStudies: CaseStudy[] = [
     title: 'Aegis Mission Intelligence',
     tagline: 'Multi-sensor mission intelligence',
     opening:
-      'Aegis is my most recent AI/autonomy project: a simulation-first mission intelligence layer that turns sensor evidence into prioritized findings, analyst review workflows, mission memory, and structured mission reports.',
+      "Aegis is my flagship project and the foundation of Crouse Technologies Inc.: a mission intelligence pipeline that turns RGB, infrared and hydrophone evidence into prioritized findings, analyst review workflows, mission memory and structured reports.",
     whatItDoes:
       'Aegis takes a high-level mission request and moves it through mission planning, sensor evidence processing, proposal detection, semantic scoring, candidate ranking, analyst review, mission memory, and reporting. The goal is not just object detection. It is helping an operator decide which observations deserve attention while preserving uncertain evidence.',
     whyIBuiltIt:
-      'The project began as a drone-based search and perception system, then evolved into a broader mission intelligence platform that can support RGB imagery, infrared imagery, video, and future acoustic or sonar inputs.',
+      "The project began as a drone-based search and perception system, then grew into a broader mission intelligence platform. It now handles RGB imagery, infrared imagery and hydrophone audio, and is being moved onto low-power edge hardware for a 2027 field trial at COVE in Dartmouth.",
     creativeProcess:
       'I designed Aegis around analyst burden rather than model spectacle. Each stage asks whether it helps preserve relevant evidence, reduce noisy review queues, or produce a clearer mission record.',
     technicalDecisions:
-      'The system is benchmark-driven and simulation-first. I use Python evaluation pipelines, labeled datasets, capture precision, capture recall, and capture F1 to compare local triage strategies against semantic review strategies.',
+      "Every result comes from leakage-controlled evaluation: stratified cross-validation, with a sealed lockbox test set held back. I report capture metrics (was the evidence kept for review?) and confirmed metrics (did the system call the match?). Earlier single-sample benchmarks looked better, but held-out testing showed they overstated generalization, so I replaced them with the cross-validated numbers below.",
     aiIntegration:
       'AI is used as part of a review and ranking layer, not as a black box. Local proposal systems preserve candidates, semantic scoring helps clean noisy queues, and mission memory keeps uncertainty available for human review.',
     howItWorks:
       'Mission Request -> Mission Planning -> Sensor Evidence -> Proposal Detection -> Semantic Scoring -> Candidate Ranking -> Analyst Review -> Mission Memory -> Mission Report.',
     whatILearned:
-      'Review strategy should depend on sensor modality. RGB vehicle evidence benefited from semantic cleanup, while infrared evidence performed better with fast local hot-blob triage when the signal was already strong.',
-    techStack: ['Python', 'Computer Vision', 'Evaluation Pipelines', 'RGB/IR Workflows', 'Human-in-the-loop AI'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Nocean99/Aegis' }],
+      "Review strategy should depend on the sensor. Infrared performs best with fast local hot-blob triage, RGB needs semantic cleanup after local proposals, and acoustic evidence is useful but still noisy. I also learned to distrust my own best numbers until they survive held-out testing.",
+    techStack: ['Python', 'OpenCV', 'CLIP', 'Computer Vision', 'Cross-validation', 'Docker', 'PX4 / Gazebo', 'Human-in-the-loop AI'],
+    links: [{ label: 'Case study', href: 'https://github.com/Nocean99/aegis-case-study' }],
     benchmark: [
-      { modality: 'RGB', strategy: 'Local vehicle proposals', images: '500', precision: '50.0%', recall: '100.0%', f1: '66.7%' },
-      { modality: 'RGB', strategy: 'API semantic review', images: '100', precision: '73.2%', recall: '95.3%', f1: '82.8%' },
-      { modality: 'Infrared', strategy: 'Local hot-blob triage', images: '500', precision: '89.4%', recall: '100.0%', f1: '94.4%' },
-      { modality: 'Infrared', strategy: 'API semantic review', images: '100', precision: '61.1%', recall: '100.0%', f1: '75.9%' },
+      { modality: 'Infrared', strategy: 'Local hot-blob triage', evaluation: 'Cross-validated', precision: '91.6%', recall: '100.0%', f1: '95.6%' },
+      { modality: 'RGB', strategy: 'Local vehicle proposals', evaluation: 'Cross-validated', precision: '50.0%', recall: '100.0%', f1: '66.7%' },
+      { modality: 'Acoustic', strategy: 'Hydrophone proposals', evaluation: 'Cross-validated', precision: '34.2%', recall: '70.6%', f1: '46.0%' },
+      { modality: 'Maritime SAR', strategy: 'SeaDronesSee, recall only', evaluation: 'Cross-validated', precision: 'n/a', recall: '78.0%', f1: 'n/a' },
     ],
     currentDirection: [
-      'Aegis Vision Intelligence for RGB imagery',
-      'Aegis Infrared Intelligence for thermal imagery',
-      'Aegis Acoustic Intelligence for future sonar, hydrophone, and signal-based sensing',
+      "Infrared and RGB vision triage",
+      "Acoustic intelligence for hydrophone evidence (built, still noisy)",
+      "Edge deployment and a 2027 field trial at COVE under Crouse Technologies",
     ],
+  },
+  {
+    id: "tideflow",
+    title: "Tideflow",
+    tagline: "RBC HubHacks 2026 · First place",
+    opening: "Tideflow counts fish in underwater video for Coastal Action, an environmental organization in Mahone Bay. Our team, The Coastal Coders, won first place at RBC HubHacks 2026.",
+    whatItDoes: "A web app that detects and counts fish in underwater video, so Coastal Action can review footage faster instead of counting by hand.",
+    whyIBuiltIt: "Coastal Action brought a real problem to the hackathon: hours of underwater video that someone has to watch to count fish. It was a close fit with the perception and review work I do on Aegis.",
+    creativeProcess: "I owned the detection work and two always-available demos: one on a public fish dataset with measured accuracy, and one on Coastal Action's own footage.",
+    whatILearned: "The mentors cared more about whether Coastal Action could actually use it than about model accuracy. That pushed us to design around their workflow and the business case, not just the leaderboard number.",
+    techStack: ['Python', 'Computer Vision', 'Object Detection', 'Web Demos'],
+    links: [{ label: 'Team repo', href: 'https://github.com/allenyan513/the_coastal_coders' }],
   },
   {
     id: 'ai-gym-bro',
     title: 'AI Gym Bro',
     tagline: 'Your AI Fitness Companion',
-    image: '/gymbro.PNG',
+    image: '/gymbro.png',
     opening:
       "AI Gym Bro represents the kind of work I love: blending AI, UX, personality, and mobile development to create experiences that feel human and useful. It's a coach who knows your abilities, a cheerleader who has your back, a personal trainer who reminds you that it's leg day no matter how much you want to skip.",
     whatItDoes:
@@ -93,39 +105,15 @@ const caseStudies: CaseStudy[] = [
     howItWorks:
       'Users type workouts in natural language. The AI parses input, extracts exercises/sets/reps/weight, stores it in PostgreSQL, checks for PRs, and responds with personality.',
     whatILearned:
-      'Personality is a feature, not a gimmick. Users kept coming back not because tracking was better than competitors, but because the experience was more enjoyable. Prompt engineering: getting an AI to be consistently encouraging without being annoying is harder than it sounds.',
+      'Personality is a feature, not a gimmick. Logging a workout felt less like a chore when the app talked back. Prompt engineering: getting an AI to be consistently encouraging without being annoying is harder than it sounds.',
     techStack: ['Flutter', 'Python Flask', 'PostgreSQL', 'OpenAI API', 'Render'],
     links: [{ label: 'GitHub', href: 'https://github.com/nocean99/ai-gym-bro' }],
-  },
-  {
-    id: 'dietpalai',
-    title: 'DietPalAI',
-    tagline: 'Smart Nutrition Tracking',
-    image: '/diet pal .png',
-    opening:
-      'DietPalAI is what happens when you ask "what if a nutrition tracker actually understood how people talk about food?" Instead of searching databases for exact ingredients, you just describe what you ate. however chaotically. and the AI figures it out.',
-    whatItDoes:
-      'A nutrition tracking app that uses AI to parse natural language meal descriptions and automatically calculate calories and macros.',
-    whyIBuiltIt:
-      'Logging food is tedious. Most nutrition apps make you search through databases, weigh portions, and manually enter every ingredient. I wanted to just type "had a big bowl of pasta with chicken and some bread" and have it figure out the rest.',
-    creativeProcess:
-      'I focused on reducing friction to zero. The entire UX is built around one input: tell me what you ate. No dropdowns, no searches, no portion size selectors. The AI handles the ambiguity, and the interface stays clean.',
-    technicalDecisions:
-      'React for the web, Flutter for mobile, serverless functions to keep costs low, OpenAI for parsing. Deployed on Netlify for instant scaling.',
-    aiIntegration:
-      'The AI parses freeform meal descriptions into structured nutritional data. It handles vague quantities, combined meals, and corrects common food description quirks.',
-    howItWorks:
-      'Type what you ate in plain English. The AI breaks it into components, estimates portions, calculates macros, logs it. Daily dashboard with trends over time.',
-    whatILearned:
-      'Reducing friction is everything. The difference between "log your food in 5 taps" and "log your food in 1 sentence" is the difference between an app people use and one people abandon.',
-    techStack: ['React', 'Flutter', 'Serverless Functions', 'OpenAI API', 'Netlify'],
-    links: [{ label: 'GitHub', href: 'https://github.com/nocean99/dietpalai' }],
   },
   {
     id: 'snowball-runner',
     title: 'Snowball Runner',
     tagline: 'Endless Downhill Mayhem',
-    image: '/snowball game.png',
+    image: '/snowball-game.png',
     opening: '',
     whatItDoes:
       'An addictive endless runner where players guide a snowball down a procedurally generated mountain slope. The snowball dynamically grows with speed and shrinks on collision.',
@@ -136,7 +124,7 @@ const caseStudies: CaseStudy[] = [
     whatILearned:
       'Game feel is everything. Tiny tweaks to the physics made the difference between "meh" and "one more run." Also got comfortable with Unity\'s physics system and procedural content generation.',
     techStack: ['Unity', 'C#', 'Unity Physics'],
-    links: [{ label: 'GitHub', href: 'https://github.com/nocean99/snowball-runner' }],
+    links: [],
   },
   {
     id: 'ai-image-detector',
@@ -144,15 +132,15 @@ const caseStudies: CaseStudy[] = [
     tagline: 'Detect AI-Generated Content',
     opening: '',
     whatItDoes:
-      'A machine learning application that analyzes and identifies AI-generated images with high accuracy.',
+      'A TensorFlow image classifier that flags AI-generated images. It worked well on older Midjourney images but was inconsistent on newer generators.',
     whyIBuiltIt:
       'With AI-generated images becoming indistinguishable from real photos, I wanted to explore the other side of the equation. can AI detect its own creations? A chance to dig into computer vision.',
     howItWorks:
       'Upload an image and the model analyzes it using a trained TensorFlow classifier. Looks for patterns common in AI-generated images. subtle artifacts, frequency domain anomalies, and texture inconsistencies.',
     whatILearned:
-      'Working with image classification deepened my understanding of neural networks and data preprocessing. The biggest challenge: building a balanced training dataset.',
+      'Detection that generalizes is hard. Meaningful accuracy needs training against specific generators rather than one broad model, and building a balanced dataset was the biggest challenge.',
     techStack: ['Python', 'TensorFlow', 'OpenCV', 'Flask', 'React'],
-    links: [{ label: 'GitHub', href: 'https://github.com/nocean99/ai-image-detector' }],
+    links: [],
   },
 ];
 
@@ -241,7 +229,7 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
                     <tr>
                       <th>Modality</th>
                       <th>Strategy</th>
-                      <th>Images</th>
+                      <th>Evaluation</th>
                       <th>Precision</th>
                       <th>Recall</th>
                       <th>F1</th>
@@ -252,7 +240,7 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
                       <tr key={`${row.modality}-${row.strategy}`}>
                         <td>{row.modality}</td>
                         <td>{row.strategy}</td>
-                        <td>{row.images}</td>
+                        <td>{row.evaluation}</td>
                         <td>{row.precision}</td>
                         <td>{row.recall}</td>
                         <td>{row.f1}</td>
@@ -261,6 +249,7 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
                   </tbody>
                 </table>
               </div>
+              <p className="mt-3 text-xs text-muted-foreground">Capture metrics from stratified cross-validation. Maritime SAR is recall-only because the dataset has no target-free images yet.</p>
             </div>
           )}
 
@@ -278,10 +267,12 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
           )}
 
           <div className="grid sm:grid-cols-2 gap-8">
+            {study.howItWorks && (
             <div>
               <h3 className="font-mono text-xs uppercase tracking-widest text-neon-cyan mb-3">How it works</h3>
               <p className="text-foreground/75 leading-relaxed">{study.howItWorks}</p>
             </div>
+            )}
             <div>
               <h3 className="font-mono text-xs uppercase tracking-widest text-neon-magenta mb-3">What I learned</h3>
               <p className="text-foreground/75 leading-relaxed">{study.whatILearned}</p>
@@ -361,9 +352,9 @@ export default function CaseStudiesPage() {
                 <div className="space-y-3 font-mono text-xs uppercase tracking-widest">
                   {[
                     ['Lead project', 'Aegis'],
-                    ['Evaluation', 'Capture F1'],
-                    ['Evidence', 'RGB / IR / Video'],
-                    ['Next module', 'Acoustic'],
+                    ['Evaluation', 'Cross-validated'],
+                    ['Evidence', 'RGB / IR / acoustic'],
+                    ['Field trial', 'COVE 2027'],
                   ].map(([label, value]) => (
                     <div key={label} className="flex items-center justify-between border-b border-white/10 pb-3">
                       <span className="text-muted-foreground">{label}</span>

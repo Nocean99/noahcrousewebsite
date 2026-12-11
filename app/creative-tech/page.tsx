@@ -41,7 +41,7 @@ const explorations = [
 
 const projectLinks = [
   { label: 'AI Apps', href: '/case-studies#ai-gym-bro', description: 'Conversational AI meets mobile UX' },
-  { label: 'Interactive Tools', href: '/case-studies#dietpalai', description: 'Making complex tasks feel simple' },
+  { label: 'Tideflow', href: '/case-studies#tideflow', description: 'Fish counting for Coastal Action' },
   { label: 'Unity Projects', href: '/case-studies#snowball-runner', description: 'Games with dynamic physics' },
   { label: 'Audio Experiences', href: '/audio', description: 'Sound design and interactive audio' },
 ];

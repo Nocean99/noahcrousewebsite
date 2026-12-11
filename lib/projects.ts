@@ -41,27 +41,6 @@ export const projects: Project[] = [
     image2: '/gymbro-2.png',
   },
   {
-    id: 'dietpalai',
-    title: 'DietPalAI',
-    tagline: 'Smart Nutrition Tracking',
-    description:
-      'Developed a nutrition tracking application that uses AI to parse natural language meal descriptions and automatically calculate calories and macros. Designed for both web and mobile to make healthy eating effortless.',
-    features: [
-      'AI meal parsing (natural language input)',
-      'Automatic calorie and macro calculation',
-      'Daily nutrition tracking',
-      'Web and mobile support',
-      'Meal history and trends',
-    ],
-    techStack: ['React', 'Flutter', 'Serverless Functions', 'OpenAI API', 'Netlify'],
-    status: 'In Development',
-    links: {
-      github: 'https://github.com/nocean99/dietpalai',
-      live: 'https://dietpalai.netlify.app',
-    },
-    image: '/diet-pal.png',
-  },
-  {
     id: 'snowball-runner',
     title: 'Snowball Runner',
     tagline: 'Endless Downhill Mayhem',
@@ -77,7 +56,6 @@ export const projects: Project[] = [
     techStack: ['Unity', 'C#', 'Unity Physics'],
     status: 'Completed',
     links: {
-      github: 'https://github.com/nocean99/snowball-runner',
     },
     image: '/snowball-game.png',
   },
@@ -97,7 +75,6 @@ export const projects: Project[] = [
     techStack: ['Python', 'TensorFlow', 'OpenCV', 'Flask', 'React'],
     status: 'Completed',
     links: {
-      github: 'https://github.com/nocean99/ai-image-detector',
     },
     hideImage: true,
   },

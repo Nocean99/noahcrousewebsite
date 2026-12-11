@@ -25,21 +25,21 @@ const sections = [
     label: '02',
     title: 'Current Work',
     body: [
-      'I work on AI-powered applications, workflow automations, computer vision, mission planning, and decision-support systems. I also use AI tools in digital content and operational workflows at O\'Regan\'s Automotive Group.',
+      "I founded Crouse Technologies Inc. in November 2026 to build maritime monitoring on low-power edge hardware. From January to May 2027 I'm on a Mitacs Business Strategy Internship, which includes a field trial at COVE in Dartmouth. I also build AI tools for inventory and content work at O'Regan's Automotive Group.",
     ],
   },
   {
     label: '03',
     title: 'Recent Projects',
     body: [
-      'Recent projects include Aegis Mission Intelligence, AI Gym Bro, DietPalAI, AI image detection, Unity prototypes, and interactive audio work.',
+      "Aegis, a multi-sensor mission intelligence pipeline; Tideflow, which won first place at RBC HubHacks 2026; a backtesting engine for my NSCC team's quantitative trading project; and AI Gym Bro, a conversational fitness tracker. Before AI I worked in game audio and Unity, and that still shapes how I think about the people using what I build.",
     ],
   },
   {
     label: '04',
     title: 'Background',
     body: [
-      'I have a BA in Music, a Professional Certificate in Game Audio Design & Production from Berklee Online, and I\'m entering NSCC\'s Graduate Certificate in IT Programming for Artificial Intelligence.',
+      "I have a BA in Music from Carleton University, a Professional Certificate in Game Audio from Berklee Online, and I'm completing NSCC's Graduate Certificate in IT Programming for Artificial Intelligence (April 2027).",
     ],
   },
 ];
@@ -109,23 +109,7 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-4 text-lg text-foreground/75 leading-relaxed">
               {s.body.map((p, idx) => (
-                <p key={idx}>
-                  {p.includes('AI Gym Bro') ? (
-                    <>
-                      AI-powered social apps like{' '}
-                      <Link href="/case-studies#ai-gym-bro" className="text-neon-cyan hover:text-neon-magenta underline decoration-dotted underline-offset-4 transition-colors">
-                        AI Gym Bro
-                      </Link>
-                      {' '}and{' '}
-                      <Link href="/case-studies#dietpalai" className="text-neon-cyan hover:text-neon-magenta underline decoration-dotted underline-offset-4 transition-colors">
-                        DietPalAI
-                      </Link>
-                      , Unity games with dynamic physics and procedural generation, immersive audio experiences with synthesis and middleware like Wwise. The common thread: personality.
-                    </>
-                  ) : (
-                    p
-                  )}
-                </p>
+                <p key={idx}>{p}</p>
               ))}
             </div>
           </motion.section>

@@ -35,7 +35,7 @@ export default function Footer() {
               href="/contact"
               className="inline-flex items-center gap-2 technical-sm text-[#CCFF00]"
             >
-              Start a project
+              Get in touch
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>

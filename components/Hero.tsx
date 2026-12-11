@@ -9,21 +9,21 @@ const featuredProjects = [
   {
     title: 'AI Gym Bro',
     description: 'A conversational AI fitness tracker with suspiciously high enthusiasm.',
-    image: '/gymbro.PNG',
+    image: '/gymbro.png',
     href: '/case-studies#ai-gym-bro',
     tag: 'AI · Mobile',
   },
   {
-    title: 'DietPalAI',
-    description: 'Log meals in plain language or with precise measurements — the AI handles both equally well.',
-    image: '/diet pal .png',
-    href: '/case-studies#dietpalai',
-    tag: 'AI · Web',
+    title: 'Tideflow',
+    description: 'First place at RBC HubHacks 2026: counting fish in underwater video for Coastal Action.',
+    image: undefined,
+    href: '/case-studies#tideflow',
+    tag: 'CV · Hackathon',
   },
   {
     title: 'Snowball Runner',
     description: 'An endless downhill game with dynamic physics and procedural chaos.',
-    image: '/snowball game.png',
+    image: '/snowball-game.png',
     href: '/case-studies#snowball-runner',
     tag: 'Unity · Game',
   },
@@ -87,8 +87,8 @@ export default function Hero() {
             <div className="space-y-4 font-mono text-xs uppercase tracking-widest">
               {[
                 ['Focus', 'AI & autonomy'],
-                ['Location', 'Lunenburg, NS'],
-                ['Recent work', 'Aegis mission intelligence'],
+                ['Location', 'Nova Scotia'],
+                ['Company', 'Crouse Technologies'],
                 ['Stack', 'Python / CV / React'],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between border-b border-zinc-900 pb-3">
@@ -120,7 +120,7 @@ export default function Hero() {
                 <span className="text-[#CCFF00]">INTELLIGENCE.</span>
               </h2>
               <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-                A simulation-first multi-sensor intelligence platform that turns RGB, infrared, video, and future acoustic evidence into prioritized findings, analyst review queues, mission memory, and structured reports.
+                A multi-sensor mission intelligence pipeline that turns RGB, infrared and hydrophone evidence into ranked findings, analyst review queues, mission memory and structured reports. It&apos;s now the foundation of Crouse Technologies, with a 2027 field trial at COVE.
               </p>
               <Link href="/case-studies#aegis-mission-intelligence" className="btn-ghost mt-8">
                 Read case study
@@ -129,10 +129,10 @@ export default function Hero() {
             </div>
             <div className="lg:col-span-5 grid sm:grid-cols-2 gap-px bg-zinc-800 border border-zinc-800 content-start">
               {[
-                ['RGB review', '82.8% F1'],
-                ['Infrared triage', '94.4% F1'],
-                ['Workflow', 'Human review'],
-                ['Direction', 'Vision / IR / acoustic'],
+                ['Infrared vehicles', '95.6% F1'],
+                ['RGB vehicles', '66.7% F1'],
+                ['Evaluation', 'Cross-validated'],
+                ['Field trial', 'COVE · 2027'],
               ].map(([label, value]) => (
                 <div key={label} className="bg-black p-4">
                   <p className="technical-sm text-zinc-500 mb-2">{label}</p>
@@ -180,17 +180,18 @@ export default function Hero() {
                 href={project.href}
                 className="group block overflow-hidden h-full bg-black hover:bg-zinc-900 transition-colors"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
+                {project.image && <div className="relative aspect-[4/3] overflow-hidden">
+                  {project.image && <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     className="object-cover grayscale opacity-55 transition-all duration-500 group-hover:opacity-90 group-hover:scale-105"
-                  />
+                  />}
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                   <span className="absolute top-3 left-3 chip text-[10px]">{project.tag}</span>
-                </div>
+                </div>}
                 <div className="p-5">
+                  {!project.image && <span className="chip mb-4 text-[10px]">{project.tag}</span>}
                   <h4 className="headline-md text-xl mb-2 group-hover:text-[#CCFF00] uppercase transition-colors">
                     {project.title}
                   </h4>

@@ -33,8 +33,8 @@ const pillars = [
 ];
 
 const marqueeWords = [
-  'AUTOMATION · ', 'AGENTIC WORKFLOWS · ', 'LLM OPS · ', 'AI PRODUCTS · ', 'PYTHON · ', 'TYPESCRIPT · ',
-  'OPENAI · ', 'LANGCHAIN · ', 'NEXT.JS · ', 'FLUTTER · ', 'TENSORFLOW · ', 'POSTGRESQL · ',
+  'AUTOMATION · ', 'COMPUTER VISION · ', 'OPENCV · ', 'AI PRODUCTS · ', 'PYTHON · ', 'TYPESCRIPT · ',
+  'OPENAI · ', 'DOCKER · ', 'NEXT.JS · ', 'FLUTTER · ', 'TENSORFLOW · ', 'POSTGRESQL · ',
 ];
 
 export default function Home() {
@@ -81,7 +81,7 @@ export default function Home() {
                 <Link href="/case-studies#aegis-mission-intelligence" className="text-[#CCFF00] hover:text-[#abd600] transition-colors underline decoration-dotted underline-offset-4">
                   Aegis Mission Intelligence
                 </Link>
-                , brings that focus into a simulation-first autonomy and mission intelligence workflow.
+                , brings that focus into a multi-sensor mission intelligence workflow, now developed under Crouse Technologies Inc.
               </p>
             </div>
             <Link href="/about" className="btn-ghost mt-10">
@@ -186,10 +186,11 @@ export default function Home() {
             className="relative terminal-panel p-10 sm:p-16 text-center overflow-hidden"
           >
             <Sparkles className="w-8 h-8 text-[#CCFF00] mx-auto mb-6" />
+            <p className="terminal-label mb-4">Open to roles</p>
             <h2 className="headline-lg text-white uppercase mb-6">
-              Got a wild idea?
+              AI and computer vision,
               <br />
-              <span className="text-[#CCFF00]">Let&apos;s build it together.</span>
+              <span className="text-[#CCFF00]">from May 2027.</span>
             </h2>
             <p className="text-base text-zinc-400 max-w-xl mx-auto mb-10">
               Open to AI, autonomy, computer vision, workflow automation, and creative technology work.
