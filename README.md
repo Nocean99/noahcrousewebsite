@@ -1,6 +1,6 @@
 # noahcrousewebsite
 
-Source for my portfolio site, live at [noahcrousewebsite.vercel.app](https://noahcrousewebsite.vercel.app).
+Source for my portfolio site, live at [noahcrouse.com](https://noahcrouse.com).
 
 ## Pages
 
